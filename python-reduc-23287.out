@@ -1,0 +1,79 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+Python usado: /nas/hdd-0/modules/anaconda3-2025/bin/python
+NumPy 2.1.3 | Numba 0.62.1
+
+==================== N = 10000000 ====================
+Número de elementos (value): 10000000
+Time taken by reduction operation: 0.5340061187744141 seconds
+537 ms ± 6.94 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+ 	 Computing the sum of numbers in the range [0, value): 49999995000000
+
+Lista + bucle for: 0.42682957649230957 s  -> resultado: 49999995000000
+448 ms ± 24.5 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+Lista + sum(): 0.08217811584472656 s  -> resultado: 49999995000000
+78.6 ms ± 861 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Tipo de datos del array: int64
+
+Array + bucle for: 0.9160633087158203 s  -> resultado: 49999995000000
+899 ms ± 463 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+Array + np.sum(): 0.006751298904418945 s  -> resultado: 49999995000000
+6.3 ms ± 1.93 μs per loop (mean ± std. dev. of 2 runs, 100 loops each)
+Primera llamada (compilación + ejecución): 1.3667881488800049 s
+
+Numba: bucle original sobre range
+7.82012939453125e-05 s  -> resultado: 49999995000000
+221 ns ± 1.84 ns per loop (mean ± std. dev. of 2 runs, 1,000,000 loops each)
+
+Numba: bucle for sobre el array
+0.00651097297668457 s  -> resultado: 49999995000000
+6.06 ms ± 7.57 μs per loop (mean ± std. dev. of 2 runs, 100 loops each)
+
+Numba: np.sum sobre el array
+0.006084442138671875 s  -> resultado: 49999995000000
+6.05 ms ± 115 ns per loop (mean ± std. dev. of 2 runs, 100 loops each)
+
+real	0m22.128s
+user	0m19.046s
+sys	0m0.574s
+
+==================== N = 100000000 ====================
+Número de elementos (value): 100000000
+Time taken by reduction operation: 5.628668308258057 seconds
+5.27 s ± 13.5 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+ 	 Computing the sum of numbers in the range [0, value): 4999999950000000
+
+Lista + bucle for: 4.055447340011597 s  -> resultado: 4999999950000000
+4.04 s ± 7.08 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+Lista + sum(): 0.7771527767181396 s  -> resultado: 4999999950000000
+777 ms ± 11.2 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Tipo de datos del array: int64
+
+Array + bucle for: 9.769004344940186 s  -> resultado: 4999999950000000
+8.93 s ± 45.2 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+Array + np.sum(): 0.06450080871582031 s  -> resultado: 4999999950000000
+65.4 ms ± 77.9 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Primera llamada (compilación + ejecución): 1.4105710983276367 s
+
+Numba: bucle original sobre range
+7.510185241699219e-05 s  -> resultado: 4999999950000000
+220 ns ± 0.00778 ns per loop (mean ± std. dev. of 2 runs, 1,000,000 loops each)
+
+Numba: bucle for sobre el array
+0.06399655342102051 s  -> resultado: 4999999950000000
+64 ms ± 1.76 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+
+Numba: np.sum sobre el array
+0.06411457061767578 s  -> resultado: 4999999950000000
+64 ms ± 295 ns per loop (mean ± std. dev. of 2 runs, 10 loops each)
+
+real	1m39.745s
+user	1m36.348s
+sys	0m2.265s
+
